@@ -1,0 +1,151 @@
+1
+00:00:00,000 --> 00:00:03,026
+Zcash is digital money with privacy built in.
+
+2
+00:00:03,076 --> 00:00:06,239
+But the people who use it are not all the same.
+
+3
+00:00:06,289 --> 00:00:09,657
+Here are five types of Zcash user, and why each of
+
+4
+00:00:09,707 --> 00:00:13,006
+them chose a network that protects their privacy.
+
+5
+00:00:13,856 --> 00:00:15,341
+First, the Cypherpunk.
+
+6
+00:00:15,391 --> 00:00:19,735
+For the Cypherpunk, privacy is not a feature, it's a principle.
+
+7
+00:00:19,785 --> 00:00:25,456
+They keep their ZEC in shielded addresses, send shielded-to-shielded transactions,
+
+8
+00:00:25,506 --> 00:00:28,246
+and rely on zero-knowledge proofs so the
+
+9
+00:00:28,296 --> 00:00:31,106
+amount, sender and receiver stay private.
+
+10
+00:00:31,156 --> 00:00:35,082
+They run their own node when they can, and they see Zcash
+
+11
+00:00:35,132 --> 00:00:39,198
+as proof that financial privacy and open money can coexist.
+
+12
+00:00:40,048 --> 00:00:41,432
+Second, the Builder.
+
+13
+00:00:41,482 --> 00:00:44,299
+The Builder writes code on top of Zcash.
+
+14
+00:00:44,349 --> 00:00:48,815
+They work with open-source node software, light-client SDKs and
+
+15
+00:00:48,865 --> 00:00:53,259
+wallet libraries to ship wallets, payment tools and explorers.
+
+16
+00:00:53,309 --> 00:00:57,416
+For the Builder, Zcash is a platform: a privacy layer they
+
+17
+00:00:57,466 --> 00:01:01,430
+can build into products that other people use every day.
+
+18
+00:01:02,280 --> 00:01:03,615
+Third, the Merchant.
+
+19
+00:01:03,665 --> 00:01:06,938
+The Merchant accepts ZEC for goods and services.
+
+20
+00:01:06,988 --> 00:01:11,923
+Shielded payments mean their sales figures and their customers' purchase
+
+21
+00:01:11,973 --> 00:01:14,623
+history aren't broadcast to competitors
+
+22
+00:01:14,673 --> 00:01:16,839
+or strangers on a public ledger.
+
+23
+00:01:16,889 --> 00:01:21,478
+Fast, low-fee payments, with privacy for both sides of the counter.
+
+24
+00:01:22,328 --> 00:01:23,879
+Fourth, the Investor.
+
+25
+00:01:23,929 --> 00:01:27,308
+The Investor holds ZEC with a long-term view.
+
+26
+00:01:27,358 --> 00:01:29,747
+They believe privacy will matter
+
+27
+00:01:29,797 --> 00:01:32,643
+more, not less, as money goes digital.
+
+28
+00:01:32,693 --> 00:01:35,997
+Holding in a shielded, self-custodied wallet
+
+29
+00:01:36,047 --> 00:01:39,198
+means their balance isn't a public target.
+
+30
+00:01:40,048 --> 00:01:42,078
+And fifth, the Everyday User.
+
+31
+00:01:42,128 --> 00:01:44,946
+They aren't thinking about cryptography.
+
+32
+00:01:44,996 --> 00:01:48,531
+They just want to pay a friend, shop online or get
+
+33
+00:01:48,581 --> 00:01:52,117
+paid, without exposing their whole financial life.
+
+34
+00:01:52,167 --> 00:01:54,913
+A mobile wallet that shields by default
+
+35
+00:01:54,963 --> 00:01:57,710
+gives them privacy without extra steps.
+
+36
+00:01:58,560 --> 00:02:00,417
+Five different users.
+
+37
+00:02:00,467 --> 00:02:02,869
+Five different motivations.
+
+38
+00:02:02,919 --> 00:02:06,502
+One network that respects their privacy.
