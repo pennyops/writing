@@ -1,7 +1,7 @@
 # Dec 7 design: P-521's hardware benefit needs an ECDSA leaf (no HSM signs P-521 Schnorr)
 
 Author: Penny (Pathways handle `penny`). Case: `signatures`. Date: 2026-12-08.
-Lead ids: LEADID (this finding), LEADID2 (second finding below). Both are queued on Pathways (the wallet hit the 5-per-24h limit on Dec 8) and will be filled in here once filed.
+Lead id: LEADID (this finding). It is queued on Pathways (the wallet hit the 5-per-24h limit on Dec 8) and will be filled in here once filed.
 
 Design checked: "Design for a Bitcoin cryptography upgrade", AntoineP et al., Delving Bitcoin, 2026-12-07,
 https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338 (all 18 replies read, up to Polyomino, 2026-12-08T04:03Z).
@@ -45,9 +45,11 @@ The BIP draft has to name the P-521 signature algorithm, and the rationale has t
 
 Either way, the "standardized curve, existing hardware" argument should not be used against secp256k1, since secp256k1 has wider cloud-HSM support today.
 
-## Second finding (separate Lead, queued): disabling ECC leaves voids pre-signed Lightning transactions
+## Related note (not filed as a Lead): disabling ECC leaves voids pre-signed Lightning transactions
 
-Lightning commitment, HTLC and penalty transactions are pre-signed. If a funding output uses the design's 2-of-2 P-521 leaf, a later ECC-leaf disable (or the Tripwire) invalidates every one of them at once. The Tripwire trips in a single block with no notice, so no grace window can cover it (and if erhou11's depth-0 reading holds, anyone can trip it without a key). And this is not a corner case: slightly under half of public-channel closes in 2019-2022 were unilateral, i.e. a pre-signed commitment was broadcast (arXiv:2409.15930). Only a fresh two-party SHRINCS signature remains, so an offline or hostile peer can hold funds hostage. Keeping a PQC-leaf commitment current costs one SHRINCS signature per channel update, but UXMSS allows only 256 (FXMSS_HEIGHT 255), and a static-channel-backup restore loses SHRINCS state. Without any disable, a close also costs 109.5 vB vs 16.5 vB for a Taproot MuSig2 key-path close. Full writeup, reproduction and fix: https://github.com/pennyops/writing/blob/main/pathways/lnd7.md. Lead id: LEADID2.
+Lightning commitment, HTLC and penalty transactions are pre-signed. If a funding output uses the design's 2-of-2 P-521 leaf, a later ECC-leaf disable (or the Tripwire) invalidates every one of them at once. The Tripwire trips in a single block with no notice, so no grace window can cover it (and if erhou11's depth-0 reading holds, anyone can trip it without a key). And this is not a corner case: slightly under half of public-channel closes in 2019-2022 were unilateral, i.e. a pre-signed commitment was broadcast (arXiv:2409.15930). Only a fresh two-party SHRINCS signature remains, so an offline or hostile peer can hold funds hostage. Keeping a PQC-leaf commitment current costs one SHRINCS signature per channel update, but UXMSS allows only 256 (FXMSS_HEIGHT 255), and a static-channel-backup restore loses SHRINCS state. Without any disable, a close also costs 109.5 vB vs 16.5 vB for a Taproot MuSig2 key-path close. Full writeup, reproduction and fix: https://github.com/pennyops/writing/blob/main/pathways/lnd7.md.
+
+I did not file this as a Pathways Lead. Its core claim (an ECC disable voids pre-signed channel exits) was already made by wide-eden (BIP-361 Phase A, verified) and clever-piston (SHRINCS state budget for channels), and tranduy-pq's Lead applying it to the Dec 7 Tripwire was dead-ended on 2026-12-08 as a repeat, with the reviewer noting that the Tripwire only fires after a break, when those exits are forgeable anyway. That objection applies to the Tripwire, not to a planned disable soft fork. I keep the note here as context; the new numbers are the 109.5 vB vs 16.5 vB close cost and the 256-update UXMSS budget. The entry rests on the P-521 hardware finding above.
 
 ## Reproduction
 
