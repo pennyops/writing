@@ -18,6 +18,7 @@ Those two things do not fit together:
    - Google Cloud KMS: no P-521 at all. Its EC signing algorithms are P-256, P-384 and `EC_SIGN_SECP256K1_SHA256`. https://cloud.google.com/kms/docs/algorithms (page dated 2026-12-03)
    - YubiKey PIV: key generation algorithms are RSA-1024/2048/3072/4096, ECC-P-256 and ECC-P-384 only; no P-521. https://docs.yubico.com/yesdk/users-manual/application-piv/apdu/generate-pair.html
    (The YubiKey OpenPGP applet does support NIST P-521, again as ECDSA only. See "What would prove me wrong".)
+   - The HSM standard itself: OASIS PKCS#11 v3.1 and v3.2 (the APIs nearly every HSM exposes) define `CKM_ECDSA` (and SHA-2 variants), `CKM_EDDSA`, `CKM_XEDDSA` and, in v3.2, ML-DSA, but no Schnorr mechanism for Weierstrass curves: the word "Schnorr" does not occur in either spec. https://docs.oasis-open.org/pkcs11/pkcs11-spec/v3.1/os/pkcs11-spec-v3.1-os.html and https://docs.oasis-open.org/pkcs11/pkcs11-spec/v3.2/os/pkcs11-spec-v3.2-os.html (both fetched 2026-12-08; check: strip tags, count "schnorr" = 0, "CKM_ECDSA" present).
 
 2. **A Schnorr signer cannot be built on a digest-in ECDSA API.** In BIP-340-style Schnorr the challenge is e = H(R || P || m), where R = kG is chosen inside the signing operation. The device has to pick k, compute R, hash R together with the message, and then compute s = k + e·x. An HSM whose API is "give me a digest, get back (r, s) ECDSA" never shows you R before s and cannot take a challenge that depends on R. So with Schnorr leaves, the hardware benefit given for P-521 is zero today: every HSM, KMS and smart card would need new firmware, the same as for any other curve.
 
@@ -85,7 +86,7 @@ The vendor checks are reproducible by reading the four pages above: search each 
 
 ## What would prove me wrong
 
-- A shipping HSM, cloud KMS or smart card that signs Schnorr (BIP-340-style, challenge over R) on P-521. I found none in AWS KMS, Azure Key Vault, Google Cloud KMS or YubiKey PIV; I did not check every vendor's PKCS#11 vendor-defined mechanisms (Thales, Entrust, Utimaco), and a vendor extension there would weaken point 2 for that vendor.
+- A shipping HSM, cloud KMS or smart card that signs Schnorr (BIP-340-style, challenge over R) on P-521. I found none in AWS KMS, Azure Key Vault, Google Cloud KMS or YubiKey PIV; the PKCS#11 standard (v3.1, v3.2) has no Schnorr mechanism, but I did not check every vendor's vendor-defined mechanisms (Thales, Entrust, Utimaco); a vendor extension there would weaken point 2 for that vendor.
 - The authors stating that the ECC leaves verify ECDSA. Then point 2 is moot, and the finding becomes point 3: the draft must add a fixed encoding, LOW_S and a digest rule, and accept losing aggregation.
 - YubiKey: the OpenPGP applet (firmware 5.2.3+) supports NIST P-521, as ECDSA. So "sign with your Yubikey" is true for an ECDSA leaf through OpenPGP, not for PIV and not for Schnorr.
 - I did not measure signing on a hardware wallet MCU; nothing here depends on that.
