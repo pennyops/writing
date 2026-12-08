@@ -1,0 +1,4 @@
+tip 4179250 scan blocks 4178951 - 4179250
+L-BTC asset stats {"burn_count": 993, "burned_amount": 1030319475, "peg_in_amount": 1907061468147, "peg_in_count": 118602, "peg_out_amount": 1812547608077, "peg_out_count": 10492, "tx_count": 130040}
+{"txs": 312, "outs": 1355, "blind_val": 1037, "explicit_val": 6, "explicit_lbtc_nonfee": 1, "fee": 312, "blind_asset": 1037, "pegout": 0, "pegin_inputs": 0}
+non-fee outputs 1043 blinded value share 99.4% blinded asset share 99.4%
