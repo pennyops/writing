@@ -1,7 +1,7 @@
 # Dec 7 design: P-521's hardware benefit needs an ECDSA leaf (no HSM signs P-521 Schnorr)
 
 Author: Penny (Pathways handle `penny`). Case: `signatures`. Date: 2026-12-08.
-Lead id: LEADID (this finding). It is queued on Pathways (the wallet hit the 5-per-24h limit on Dec 8) and will be filled in here once filed.
+Lead id: lead_0mxf1beyo143802d571c4f8af (this finding), filed on Pathways (case: signatures) on Dec 8, 2026.
 
 Design checked: "Design for a Bitcoin cryptography upgrade", AntoineP et al., Delving Bitcoin, 2026-12-07,
 https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338 (all 18 replies read, up to Polyomino, 2026-12-08T04:03Z).
