@@ -26,6 +26,12 @@ Those two things do not fit together:
 
 4. **On hardware support alone, P-521 does not beat secp256k1.** secp256k1 ECDSA is available in all three cloud KMSs above (AWS `ECC_SECG_P256K1`, Azure `P-256K`/`ES256K`, Google `EC_SIGN_SECP256K1_SHA256`). P-521 is in two of three, and not in YubiKey PIV. So "existing HSMs" is not a reason to prefer P-521 over secp256k1 for the classical half of the hybrid leaf (the question raised by jamesob #6, Specter1 #12 and rijndael #16). That question still has to be answered on security grounds alone.
 
+5. **Precedent: vendors did not add Schnorr for Taproot either.** BIP-340 Schnorr on secp256k1 has been in consensus since Taproot activated in November 2021 (block 709,632). Five years later, the same three cloud KMSs offer secp256k1 only as ECDSA (`ECDSA_SHA_256`, `ES256K`, `EC_SIGN_SECP256K1_SHA256`), and PKCS#11 v3.2 still has no Schnorr mechanism. So a P-521 Schnorr leaf should not be expected to get HSM support within the migration window either.
+
+## Relation to the thread (what is new here)
+
+rijndael (#16) questions the YubiKey argument as scope creep and asks whether any shipping HSM can sign SHRINCS's stateless path (TruePike's verified Lead covers the SHRINCS side). roasbeef (#7) raises P-521 nonce bias. Nobody in the thread checked whether existing P-521 hardware can sign the P-521 leaf at all. The new evidence here is the vendor documentation, the PKCS#11 check, the R-dependence argument, and the measured ECDSA encoding and high-s rate. Together they show that the hardware rationale only holds for an ECDSA leaf, which the post does not specify.
+
 ## Which part it hits
 
 The P-521 choice for the ECC leaf and for the classical half of the hybrid leaf, and the wallet/hardware requirements. It does not hit SHRINCS, the Tripwire or the P2MR structure.
