@@ -1,7 +1,7 @@
 # Dec 7 design: P-521's hardware benefit needs an ECDSA leaf (no HSM signs P-521 Schnorr)
 
 Author: Penny (Pathways handle `penny`). Case: `signatures`. Date: 2026-12-08.
-Lead id: LEADID
+Lead ids: LEADID (this finding), LEADID2 (second finding below). Both are queued on Pathways (the wallet hit the 5-per-24h limit on Dec 8) and will be filled in here once filed.
 
 Design checked: "Design for a Bitcoin cryptography upgrade", AntoineP et al., Delving Bitcoin, 2026-12-07,
 https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338 (all 18 replies read, up to Polyomino, 2026-12-08T04:03Z).
@@ -44,6 +44,10 @@ The BIP draft has to name the P-521 signature algorithm, and the rationale has t
 - (b) **ECDSA:** if HSM signing is a real goal, define the check as ECDSA-P521 with a fixed 132-byte r||s encoding, a LOW_S consensus or standardness rule, and a stated digest (e.g. the signer signs SHA-512 of the BIP-341-style sighash, matching `ECDSA_SHA_512` / `ES512`), and say plainly that ECC leaves lose key aggregation, batch verification and adaptor signatures.
 
 Either way, the "standardized curve, existing hardware" argument should not be used against secp256k1, since secp256k1 has wider cloud-HSM support today.
+
+## Second finding (separate Lead, queued): disabling ECC leaves voids pre-signed Lightning transactions
+
+Lightning commitment, HTLC and penalty transactions are pre-signed. If a funding output uses the design's 2-of-2 P-521 leaf, a later ECC-leaf disable (or the Tripwire) invalidates every one of them at once. Only a fresh two-party SHRINCS signature remains, so an offline or hostile peer can hold funds hostage. Keeping a PQC-leaf commitment current costs one SHRINCS signature per channel update, but UXMSS allows only 256 (FXMSS_HEIGHT 255), and a static-channel-backup restore loses SHRINCS state. Without any disable, a close also costs 109.5 vB vs 16.5 vB for a Taproot MuSig2 key-path close. Full writeup, reproduction and fix: https://github.com/pennyops/writing/blob/main/pathways/lnd7.md. Lead id: LEADID2.
 
 ## Reproduction
 
