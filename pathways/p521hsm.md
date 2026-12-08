@@ -30,7 +30,7 @@ Those two things do not fit together:
 
 ## Relation to the thread (what is new here)
 
-rijndael (#16) questions the YubiKey argument as scope creep and asks whether any shipping HSM can sign SHRINCS's stateless path (TruePike's verified Lead covers the SHRINCS side). roasbeef (#7) raises P-521 nonce bias. Nobody in the thread checked whether existing P-521 hardware can sign the P-521 leaf at all. The new evidence here is the vendor documentation, the PKCS#11 check, the R-dependence argument, and the measured ECDSA encoding and high-s rate. Together they show that the hardware rationale only holds for an ECDSA leaf, which the post does not specify.
+rijndael (#16) questions the YubiKey argument as scope creep and asks whether any shipping HSM can sign SHRINCS's stateless path (TruePike's verified Lead covers the SHRINCS side). roasbeef (#7) raises P-521 nonce bias. On Pathways, TruePike's verified Lead (lead_0mxe8pw8u4f9bf6dfd0f78703) shows no HSM signs SHRINCS, and OneHex's (lead_0mxe99fw542c057aa07c0b3f3) prices P-521 verification at about 15x Schnorr; neither covers signing the P-521 leaf on existing hardware. Nobody in the thread checked whether existing P-521 hardware can sign the P-521 leaf at all. The new evidence here is the vendor documentation, the PKCS#11 check, the R-dependence argument, and the measured ECDSA encoding and high-s rate. Together they show that the hardware rationale only holds for an ECDSA leaf, which the post does not specify.
 
 ## Which part it hits
 
