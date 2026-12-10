@@ -1,9 +1,10 @@
 # s869: parse raw Liquid txs, count outputs whose ConfidentialNonce is a 33-byte EC point (sender ECDH key on chain).
 import json, subprocess, sys
 import os, time
-API=os.environ.get("LAPI","https://liquid.network/api")
+API=os.environ.get("LAPI","https://blockstream.info/liquid/api")
 def g(p):
     for k in range(5):
+        time.sleep(float(os.environ.get('LSLEEP','0')))
         o=subprocess.run(["curl","-s","-m","25",API+p],capture_output=True,text=True).stdout.strip()
         if o and 'Too Many' not in o and not o.startswith('{"error'): return o
         time.sleep(3*(k+1))
@@ -56,4 +57,4 @@ if __name__=="__main__":
                     st['nonce33']+=1
                     if not st['example']: st['example']=[t,nonce]
     st['distinct_spk']=len(spks); st['reused_spk']=sum(1 for v in spks.values() if v>1); st['outs_to_reused']=sum(v for v in spks.values() if v>1); st['top_reuse']=sorted(spks.values())[-5:]
-    json.dump(st,open('data/liquidct2/nonce_s869.json','w')); print(json.dumps(st))
+    json.dump(st,open(os.environ.get('LOUT','data/liquidct2/nonce_s869.json'),'w')); print(json.dumps(st))
