@@ -6,7 +6,7 @@ Added after submission; everything above is unchanged. Between Nov 30 and Dec 12
 |---|---|---|---|
 | WBTC's custodian (Dec 12, 115,453 BTC) | 92 | 92 P2WSH | 0 |
 | Metaplanet's custodian (Nov 30-Dec 5) | 15 | 14 P2WPKH, 1 P2SH | 0 |
-| Upbit (10 x 10k BTC test wallets and vaults) | 11 | 11 P2WPKH | 0 |
+| Upbit (new cold vaults) | 11 | 11 P2WPKH | 0 |
 | Binance (Dec 11, 105,901 BTC) | 1 | P2WPKH | 0 |
 
 **0 of 119 large custodial destinations used P2TR.** Every holder picked a hashed output that hides the key until spend. That is what P2MR offers going forward: tapscript features without an exposed key path. It supports shipping P2MR early (S-decisions above), because the largest holders already avoid Taproot for cold storage, and P2MR would let them use script trees with a PQ leaf without giving up that property.
