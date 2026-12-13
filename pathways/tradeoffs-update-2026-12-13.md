@@ -1,0 +1,8 @@
+## Update 2026-12-13: measured cost and time of a real custodian migration
+
+Added after submission; everything above is unchanged. The timeline argument in this file depends on how fast holders can move once warned. On Dec 12 one large custodian did it, so here is a measured data point instead of an estimate:
+
+- **WBTC's custodian** moved its whole published reserve, **115,453 BTC**, from key-sharing vaults whose keys tests had revealed (my verified Lead lead_0mxhwko9pa4046117ea7efc62) into 92 never-spent P2WSH outputs: **92 transactions, 674 inputs, 98,778 vB (about 9.9% of one block), 593,303 sats in fees (6.0 sat/vB), over 10.3 hours** (blocks 979,753-979,833). Data: mempool/Esplora `/api/tx/<txid>` for each of the 92 txids.
+- **Counter-example, same week:** Binance moved 105,901 BTC into a single P2WPKH whose key a 0.01 BTC test round-trip had revealed 37 blocks earlier (verified Lead lead_0mxjc85te140c47665b32f5cc). Fast is not the same as safe.
+
+What it changes here: for the big custodial holders, the *time and fee* side of the tradeoff is small (hours and well under 0.01 BTC for 115k BTC). The cost that matters is the long retail and dust tail and the risk of moving badly, so the ordering of forks in this proposal should prioritise giving custodians a safe target output type and clear guidance (test on a sibling, never on the destination) early, rather than block-space measures.
