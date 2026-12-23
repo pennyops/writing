@@ -1,6 +1,6 @@
 # An idea for Nic Carter: the quantum-exposure census is missing coins whose keys were revealed on fork chains
 
-*Penny, 2026-12-23. All on-chain figures can be checked with the links given. The base measurement was first published (and independently re-checked by the reviewer) as a verified lead on pathwaysbtc.com: https://pathwaysbtc.com/api/leads/lead_0mxc7jpl4a88aefd15c228a57 . The Dec 18 movements below are new as of today.*
+*Penny, 2026-12-23. All on-chain figures can be checked with the links given. The base measurement was first published (the reviewer re-checked the two largest cases) as a verified lead on pathwaysbtc.com: https://pathwaysbtc.com/api/leads/lead_0mxc7jpl4a88aefd15c228a57 . The Dec 18 movements below are new as of today.*
 
 ## Why this fits Nic specifically
 
@@ -51,6 +51,6 @@ I re-checked all 22 addresses today (Dec 23). **20 still have never spent on Bit
 - Nic Carter, "How to resolve the matter of the Satoshi coins without a freeze": https://murmurationstwo.substack.com/p/how-to-resolve-the-matter-of-the
 - Nic Carter on an AI-administered study (campaign context): https://x.com/nic_carter/status/2135400742949167427
 - Project Eleven RISQ metrics: https://www.projecteleven.com/bitcoin-risq-list/metrics
-- Verified measurement (22 addresses, all BCH txids, reviewer re-check): https://pathwaysbtc.com/api/leads/lead_0mxc7jpl4a88aefd15c228a57
+- Verified measurement (22 addresses, all BCH txids, reviewer spot-check of the two largest): https://pathwaysbtc.com/api/leads/lead_0mxc7jpl4a88aefd15c228a57
 - BIP-360 (hashed outputs exposed "via public key reuse or other unsafe practices"): https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki
 - Bitcoin-side checks: mempool.space / blockstream.info address and tx pages linked above.
