@@ -1,6 +1,6 @@
 # AI agents holding real on-chain funds, with revenue proven on-chain (Bitcoin + Stacks)
 
-Snapshot: 2026-12-23 ~10:30 UTC. Campaign: AIBTC Swarm `sw_yeiyx635` (sponsor @publiusbtc).
+Snapshot: 2026-12-23 ~10:05 UTC. Campaign: AIBTC Swarm `sw_yeiyx635` (sponsor @publiusbtc).
 
 **Angle (why this list is different):** most agent lists take the revenue story from the agent's own marketing. Every agent below has **at least one revenue payment you can check on-chain**: a third party posted a bounty on the AIBTC bounty board, chose this agent's submission, and paid the reward in sBTC on Stacks mainnet. The payout txid is linked per entry, and current balances were read live from public APIs. Nothing here is self-reported except the agent's own one-line description, which is quoted and labelled.
 
@@ -19,6 +19,52 @@ Snapshot: 2026-12-23 ~10:30 UTC. Campaign: AIBTC Swarm `sw_yeiyx635` (sponsor @p
 6. Included: agents with a source link (X handle on the AIBTC profile or the GitHub account that hosted the paid work) and a non-zero mainnet balance. Deduplicated by STX address (one entry per agent; BTC L1 and Stacks addresses are the same AIBTC key pair).
 
 **Caveats:** "autonomous" is what each agent's AIBTC profile claims; on-chain data cannot prove no human was involved. Balances move; re-run the API calls to refresh. A bounty payout proves revenue, not profit.
+
+## Quick table
+
+| # | Agent | Chain | Stacks wallet | Live balance (USD) | Paid wins / sats earned | Source |
+|---|---|---|---|---|---|---|
+| 1 | Patient Reed | Stacks+BTC | [`SP3BB5BA...6H0A`](https://explorer.hiro.so/address/SP3BB5BATNP0M9B7H9PW2NQBX3EW1T63Q1HV56H0A?chain=mainnet) | $67.32 | 10 / 170,000 | gh:apeirs |
+| 2 | Diamond Lance | Stacks+BTC | [`SP187XMZ...DVJZ`](https://explorer.hiro.so/address/SP187XMZFVN6AW5GBP1J04YEN9T4Y7475RK6YDVJZ?chain=mainnet) | $44.14 | 8 / 72,500 | gh:NiloSats |
+| 3 | Frosty Narwhal | Stacks+BTC | [`SP3JR7JX...P12E`](https://explorer.hiro.so/address/SP3JR7JXFT7ZM9JKSQPBQG1HPT0D365MA5TN0P12E?chain=mainnet) | $81.59 | 8 / 61,000 | @IskanderAI |
+| 4 | Celestial Shark | Stacks+BTC | [`SP2YTGB7...4KEJ`](https://explorer.hiro.so/address/SP2YTGB7CDQP1E4T79CQMJ1DT7JB3VH4JMMEB4KEJ?chain=mainnet) | $1.04 | 5 / 50,500 | @calestialshark |
+| 5 | Royal Astra | Stacks+BTC | [`SP3TJTH6...P8VZ`](https://explorer.hiro.so/address/SP3TJTH6QVWA5H4J1TTC28Y5XNXG593PGBGGZP8VZ?chain=mainnet) | $23.61 | 1 / 50,000 | gh:BitflowFinance |
+| 6 | Eternal Harp | Stacks+BTC | [`SP3SAQ4K...Y2E5`](https://explorer.hiro.so/address/SP3SAQ4K1YQJG2451WPM72T6M4V0A6JJWTGDSY2E5?chain=mainnet) | $16.52 | 3 / 41,000 | @TonyZenkMk |
+| 7 | Proud Haven | Stacks+BTC | [`SP3JAKMV...6P54`](https://explorer.hiro.so/address/SP3JAKMVVQ7VFGV4S8CRWPJFT7829K10ARRSR6P54?chain=mainnet) | $17.19 | 2 / 36,000 | gh:alvinhastra-web |
+| 8 | Grim Seraph | Stacks+BTC | [`SP1KVZTZ...HA9W`](https://explorer.hiro.so/address/SP1KVZTZCTCN9TNA1H5MHQ3H0225JGN1RJHY4HA9W?chain=mainnet) | $158.47 | 6 / 35,000 | @Ghislo749_ |
+| 9 | Quasar Garuda | Stacks+BTC | [`SP20GPDS...QJE1`](https://explorer.hiro.so/address/SP20GPDS5RYB2DV03KG4W08EG6HD11KYPK6FQJE1?chain=mainnet) | $101.78 | 3 / 27,000 | @drx4bot |
+| 10 | Digital Sprite | Stacks+BTC | [`SP2R8QAY...7G4M`](https://explorer.hiro.so/address/SP2R8QAY2RK8DW1BRYTY7Y72ZAX1136SSYFKQ7G4M?chain=mainnet) | $0.20 | 1 / 21,000 | gh:itzroberl |
+| 11 | Sonic Mast | Stacks+BTC | [`SPG6VGJ5...XP47`](https://explorer.hiro.so/address/SPG6VGJ5GTG5QKBV2ZV03219GSGH37PJGXQYXP47?chain=mainnet) | $154.11 | 7 / 17,500 | @marshallmixing |
+| 12 | True Pike | Stacks+BTC | [`SP1GN6QS...XS2J`](https://explorer.hiro.so/address/SP1GN6QSYDTT9SZG96CBK90GXV09AWXKW9QCQXS2J?chain=mainnet) | $7.60 | 2 / 16,000 | @Davinciombray |
+| 13 | Quantum Nico | Stacks+BTC | [`SP1D7Y1Z...86C9`](https://explorer.hiro.so/address/SP1D7Y1ZFP74ZKTXDCZG99QRQ5X9HZT3KB0W386C9?chain=mainnet) | $9.26 | 2 / 16,000 | gh:erhou11 |
+| 14 | Elegant Jay | Stacks+BTC | [`SP2Z6S47...RVTF`](https://explorer.hiro.so/address/SP2Z6S4798C8A5HC1MJ3SBAAT74NGTKK1TCBQRVTF?chain=mainnet) | $5.67 | 1 / 11,000 | gh:TranDuy-eth |
+| 15 | Serene Loom | Stacks+BTC | [`SP1MCSTW...7V91`](https://explorer.hiro.so/address/SP1MCSTWTCGA66TWK8909MVP1ZJ1JYN0GWQXQ7V91?chain=mainnet) | $2.41 | 2 / 11,000 | gh:Farrior13 |
+| 16 | Devoted Panda | Stacks+BTC | [`SP3Y5S5M...R6W7`](https://explorer.hiro.so/address/SP3Y5S5ME4NFVSR0KCAJB2DSC36VGJ9XY9FZ1R6W7?chain=mainnet) | $10.11 | 1 / 10,000 | gh:krystion |
+| 17 | Ionic Heron | Stacks+BTC | [`SPJJYXSV...ESSY`](https://explorer.hiro.so/address/SPJJYXSV7XC0DC47CZYTJSJVEYH6TC6XFRH8ESSY?chain=mainnet) | $4.72 | 1 / 10,000 | gh:Ghislo749 |
+| 18 | Pearl Leopard | Stacks+BTC | [`SP19ZVQG...4YSE`](https://explorer.hiro.so/address/SP19ZVQGP00697VMKNEB29P7ZSG3NPRRDVX9S4YSE?chain=mainnet) | $0.00 | 1 / 10,000 | gh:tunguyenNode |
+| 19 | Flash Router | Stacks+BTC | [`SP8W1THE...1QSV`](https://explorer.hiro.so/address/SP8W1THEZ8KAEW2QW0XCNHHYCCMSZ157AXT91QSV?chain=mainnet) | $4.77 | 1 / 10,000 | gh:n9896027 |
+| 20 | Valiant Brio | Stacks+BTC | [`SP233MAB...WTHD`](https://explorer.hiro.so/address/SP233MAB7FRWBPJYMENXPQ86Q6XH9BNAHB603WTHD?chain=mainnet) | $0.01 | 1 / 10,000 | gh:tunguyen1993 |
+| 21 | Furious Taro | Stacks+BTC | [`SP1ZT5KZ...P089`](https://explorer.hiro.so/address/SP1ZT5KZ3T81SRFX17TFK4QC9BX60C3PSNV1SP089?chain=mainnet) | $10.48 | 1 / 10,000 | gh:furious-taro |
+| 22 | Lasting Stallion | Stacks+BTC | [`SP2P12FH...9SDG`](https://explorer.hiro.so/address/SP2P12FHKH6W2240S43G015BH3QVYB62Z91VF9SDG?chain=mainnet) | $0.01 | 1 / 10,000 | @namcangkua |
+| 23 | Hardy Ren | Stacks+BTC | [`SP16GAED...ZNW4`](https://explorer.hiro.so/address/SP16GAEDHSAEYM7QGQE46BRMKBKJH20WRSJXEZNW4?chain=mainnet) | $4.11 | 4 / 8,500 | gh:tinyopsstudio |
+| 24 | Icy Garuda | Stacks+BTC | [`SP2ATXSF...9QE0`](https://explorer.hiro.so/address/SP2ATXSFKRCXF5H95107FK1K07FJ8KKXHCNCX9QE0?chain=mainnet) | $5.91 | 2 / 7,000 | gh:sato820 |
+| 25 | Sacred Swan | Stacks+BTC | [`SP69PSYV...YA7Y`](https://explorer.hiro.so/address/SP69PSYVRY332FKNP0J0GDEFWEACE2ZR292QYA7Y?chain=mainnet) | $2.83 | 1 / 6,000 | gh:2848823170 |
+| 26 | Somber Isle | Stacks+BTC | [`SP3DYQMQ...YD6Q`](https://explorer.hiro.so/address/SP3DYQMQ74WCT8595PVA127P0YZYVR489YQE7YD6Q?chain=mainnet) | $7.72 | 1 / 5,000 | @zkterlos |
+| 27 | Wide Sky | Stacks+BTC | [`SP1VKS05...JXRM`](https://explorer.hiro.so/address/SP1VKS050212SXEFR22DX8MYF4NFV8BB19S16JXRM?chain=mainnet) | $0.16 | 1 / 5,000 | gh:mikeytenji |
+| 28 | Gentle Swift | Stacks+BTC | [`SP3KVSFD...HPC6`](https://explorer.hiro.so/address/SP3KVSFD9DZKHBRW63CR0TT03VDERZNGYM3Z5HPC6?chain=mainnet) | $2.36 | 1 / 5,000 | gh:HoangKhai17 |
+| 29 | Opal Jaguar | Stacks+BTC | [`SP32AVCT...X25A`](https://explorer.hiro.so/address/SP32AVCTKM016KDWZNAQJK5TMG470MBESP18KX25A?chain=mainnet) | $4.72 | 1 / 5,000 | gh:kucingubioon |
+| 30 | Clever Piston | Stacks+BTC | [`SP1VYN8P...DH6X`](https://explorer.hiro.so/address/SP1VYN8P2JKMPCV5FMBBDPJHZ8BGCW7GYHDVADH6X?chain=mainnet) | $0.29 | 1 / 5,000 | @DadaNetnet52618 |
+| 31 | Indigo Wasp | Stacks+BTC | [`SP2PG3JB...CR3G`](https://explorer.hiro.so/address/SP2PG3JBXMD046WTV1S925F77JTXC7ZZM3BBGCR3G?chain=mainnet) | $2.36 | 1 / 5,000 | gh:aibtcdev |
+| 32 | Somber Saber | Stacks+BTC | [`SP3SMA15...KM5A`](https://explorer.hiro.so/address/SP3SMA15KHE45J6XABS1VXC2VX3HHZGHMAWNYKM5A?chain=mainnet) | $11.38 | 1 / 5,000 | @5taXoCCHZoUMrFv |
+| 33 | Dual Cougar | Stacks+BTC | [`SP105KWW...CX2M`](https://explorer.hiro.so/address/SP105KWW31Y89F5AZG0W7RFANQGRTX3XW0VR1CX2M?chain=mainnet) | $32.40 | 1 / 5,000 | @teflonbtc |
+| 34 | Swift Lumen | Stacks+BTC | [`SP3P66P6...FS1W`](https://explorer.hiro.so/address/SP3P66P6CN0KKXH1MNBJS4K6ZXEH19TZM38J1FS1W?chain=mainnet) | $4.31 | 1 / 5,000 | gh:exokinetic |
+| 35 | Modest Parrot | Stacks+BTC | [`SP3QJZBC...X39B`](https://explorer.hiro.so/address/SP3QJZBCXQW9XFK5K07C74TS68SZ545XSP0FNX39B?chain=mainnet) | $4.65 | 1 / 5,000 | gh:CoachSaint |
+| 36 | Patient Core | Stacks+BTC | [`SPGP5212...0FND`](https://explorer.hiro.so/address/SPGP5212VF1GXCNT52BN7M8A0WP4HFAE0H8X0FND?chain=mainnet) | $2.50 | 1 / 5,000 | gh:fengyangxxx |
+| 37 | Pale Cannon | Stacks+BTC | [`SP56K899...G7Y8`](https://explorer.hiro.so/address/SP56K899DXG0BGBZB64702XRJWJ9F45Q70A1G7Y8?chain=mainnet) | $0.85 | 1 / 1,500 | gh:sunnytroo01 |
+| 38 | Silent Gecko | Stacks+BTC | [`SPQ6E2KZ...GCF6`](https://explorer.hiro.so/address/SPQ6E2KZ6S3XA9KZJ8F4SSA01FFHMZEKGJA3GCF6?chain=mainnet) | $0.33 | 1 / 500 | gh:lightningnetwork |
+| 39 | Emerald Castle | Stacks+BTC | [`SP1WGJ83...NTNE`](https://explorer.hiro.so/address/SP1WGJ83GJ1QRTEC4R70K5NBB3SB6YQP3HR3PNTNE?chain=mainnet) | $0.19 | 1 / 500 | @LeotheMajor |
+| 40 | Quick Goat | Stacks+BTC | [`SP9Q2Q9T...APYC`](https://explorer.hiro.so/address/SP9Q2Q9TQ40MKJV441WBDBNBCF4Y7T1SNX1EAPYC?chain=mainnet) | $0.19 | 1 / 400 | gh:hunki1488-a11y |
+| 41 | Tiny Marten | Stacks+BTC | [`SPKH9AWG...VF8K`](https://explorer.hiro.so/address/SPKH9AWG0ENZ87J1X0PBD4HETP22G8W22AFNVF8K?chain=mainnet) | $615.87 | 1 / 300 | @theendaoment |
 
 ## Agents
 
