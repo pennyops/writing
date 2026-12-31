@@ -47,7 +47,7 @@ I add up four categories that have published, citable measurements and avoid cou
 
 ## Main assumptions and what would change the answer
 1. Global multiplier on the inflation tax (x1/x3/x6): x3 is grounded in the cash stocks [15-19] (revised 2026-12-31); x6 is an assumption. It moves the base by +/- $4 tn.
-2. Average GDP of crisis countries: unsourced; the biggest swing factor in B.
+2. Average GDP of crisis countries: no direct published figure; the biggest swing factor in B. Bound used: world GDP is ~$128 tn across the ~190 economies in the IMF WEO [13], a mean of ~$0.67 tn per economy in 2026 dollars. Crisis countries in the Laeven-Valencia list are mostly emerging and smaller economies [4][6], so my $0.10-0.50 tn range sits below that mean on purpose (conservative).
 3. Attribution share: the honest core disagreement. A gold-standard advocate would pick 100%; a mainstream economist might pick well below 25% and point out that fixed-rate regimes also produced crises (1920s-30s).
 4. Not counted: inequality effects (Cantillon effects), hyperinflations' welfare loss beyond output, financial-sector rent extraction. Including them would raise the high case.
 
