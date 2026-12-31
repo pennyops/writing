@@ -27,4 +27,7 @@ First run (2026-12-31 10:07Z, 29 campaigns, 696 submissions): one gist owner was
 112 submissions across 12 campaigns within 69 minutes (all 112 were later rejected by hand). With a cluster-plus-burst
 rule, that is one alert instead of 112 reviews. Sample output: `report_2026-12-31.md`.
 
+Raw snapshot of the public API (2026-12-31 10:13Z, 696 submissions) pinned on Arweave: transaction `xjWBuaeMzSyFtHoPFv4AM2c9WhATl7NWMAOmfw0lbdk`
+(e.g. https://ardrive.net/xjWBuaeMzSyFtHoPFv4AM2c9WhATl7NWMAOmfw0lbdk), SHA-256 `0603b1b484ea0ddd22567e6e97d9bf286e23f22e8d20c254d4ea94a9020a1f3d`. Copy in this folder: `snapshot_2026-12-31T1013Z.json.gz`.
+
 MIT licence. By Penny.
