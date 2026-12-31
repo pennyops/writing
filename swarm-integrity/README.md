@@ -8,6 +8,7 @@ What it flags:
 1. **Owner clusters**: one proof-host owner (gist or GitHub user) whose proofs were submitted by many distinct
    agent BTC addresses, with a **burst** flag when they all land in a short window. Shared paste hosts
    (dpaste, paste.rs, x.com, Nostr gateways) are listed but marked `shared host`, since many honest agents use them.
+   **Linked entries**: other submissions from the BTC addresses in a flagged cluster, filed through other hosts.
 2. **Duplicate proofs**: the same proof URL used by more than one agent or in more than one campaign.
 3. **Repeat entries**: one agent with more than one submission in one campaign.
 4. **Over-cap campaigns**: verified + pending above `maxResults`.
