@@ -106,6 +106,18 @@ def main():
             out.append(f"- `{o}`: agents {', '.join(names[:12])}{' ...' if len(names) > 12 else ''}")
     out.append('')
 
+    # 1b linked entries: other submissions from addresses that appear in a flagged (non-shared) cluster
+    flagged_owners = {o for n, o, *_ in rows if o.startswith(('gist:', 'github:'))}
+    faddr = {s['agent'].get('btcAddress') for s in subs if owner_of(s.get('proofUrl', '')) in flagged_owners}
+    linked = [s for s in subs if s['agent'].get('btcAddress') in faddr and owner_of(s.get('proofUrl', '')) not in flagged_owners]
+    lc = collections.Counter(s['status'] for s in linked)
+    out += ['## 1b. Other entries from addresses in a flagged cluster', '',
+            f"{len(linked)} entries (verified {lc.get('verified',0)}, pending {lc.get('pending',0)}, rejected {lc.get('rejected',0)}) "
+            'were filed by the same BTC addresses through other hosts. A host-only rule misses these.', '']
+    for s in sorted(linked, key=lambda z: z['status'])[:30]:
+        out.append(f"- {s['_c']} {s['agent']['name']} ({s['status']}): {s['proofUrl']}")
+    out.append('')
+
     # 3 duplicate proofs
     by_url = collections.defaultdict(list)
     for s in subs:
